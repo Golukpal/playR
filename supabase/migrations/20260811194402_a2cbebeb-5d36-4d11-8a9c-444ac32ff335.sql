@@ -1,0 +1,4 @@
+CREATE POLICY "Player photos viewable by signed in users" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'player-photos');
+CREATE POLICY "Users can upload their own player photo" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'player-photos' AND (storage.foldername(name))[1] = auth.uid()::text);
+CREATE POLICY "Users can update their own player photo" ON storage.objects FOR UPDATE TO authenticated USING (bucket_id = 'player-photos' AND (storage.foldername(name))[1] = auth.uid()::text);
+CREATE POLICY "Users can delete their own player photo" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'player-photos' AND (storage.foldername(name))[1] = auth.uid()::text);

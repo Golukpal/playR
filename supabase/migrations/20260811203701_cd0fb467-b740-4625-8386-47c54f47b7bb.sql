@@ -1,0 +1,1 @@
+REVOKE ALL ON FUNCTION public.sync_match_result_state() FROM PUBLIC, anon, authenticated;
